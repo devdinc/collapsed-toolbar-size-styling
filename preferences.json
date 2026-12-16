@@ -180,6 +180,20 @@
     ]
   },
   {
+    "property": "mod.devdinc.collapsed-styling.compact-margin",
+    "label": "Compact mode edge margin",
+    "type": "string",
+    "defaultValue": "4px",
+    "placeholder": "Default 4px"
+  },
+  {
+    "property": "mod.devdinc.collapsed-styling.top-margin",
+    "label": "Compact mode top margin",
+    "type": "string",
+    "defaultValue": "0px",
+    "placeholder": "Zen default 6px; mod default 0px"
+  },
+  {
     "property": "mod.devdinc.collapsed-styling.pinned-at-bottom",
     "label": "Move pinned tabs to bottom",
     "type": "checkbox",
@@ -204,9 +218,37 @@
     "defaultValue": "var(--zen-main-browser-background-toolbar)"
   },
   {
+    "property": "mod.devdinc.collapsed-styling.background.opacity",
+    "label": "Background opacity",
+    "type": "string",
+    "defaultValue": "1",
+    "placeholder": "0 to 1; default 1",
+    "conditions": [
+      {
+        "if": {
+          "property": "mod.devdinc.collapsed-styling.background.enabled",
+          "value": true
+        }
+      }
+    ]
+  },
+  {
+    "property": "mod.devdinc.collapsed-styling.background.radius",
+    "label": "Collapsed toolbar corner radius",
+    "type": "string",
+    "defaultValue": "0px",
+    "placeholder": "Mod default 0px"
+  },
+  {
     "property": "mod.devdinc.collapsed-styling.disable-pin-seperator",
     "label": "Disable pinned-tab section separator",
     "type": "checkbox",
     "defaultValue": false
+  },
+  {
+    "property": "mod.devdinc.collapsed-styling.hide-newtab-button",
+    "label": "Hide vertical new-tab button",
+    "type": "checkbox",
+    "defaultValue": true
   }
 ]

@@ -37,10 +37,11 @@ Copy `chrome.css`, `preferences.json`, `theme.json`, `image.png`, and `README.md
 - Adjusts tab, button, workspace-button, and pinned-tab section sizes.
 - Optionally moves pinned tabs to the bottom of the workspace.
 - Optionally hides the workspace indicator.
-- Optionally replaces the collapsed toolbar background color.
+- Optionally replaces the collapsed toolbar background color, opacity, and corner radius.
 - Optionally hides the pinned-tab section separator.
+- Optionally hides the vertical new-tab button.
 - Keeps the expanded sidebar at its normal width.
-- Keeps a 4px gap between the collapsed toolbar and the window edge in compact mode.
+- Keeps a configurable gap (default 4px) between the collapsed toolbar and the window edge in compact mode, plus a configurable top margin (default 0px).
 
 ## Modes
 
@@ -86,15 +87,20 @@ Choose a preset from the **Size preset** dropdown. The individual size settings 
 | Tab height | `mod.devdinc.collapsed-styling.tab-height` | `36px` |
 | Button height | `mod.devdinc.collapsed-styling.button-height` | `36px` |
 | Workspace button height | `mod.devdinc.collapsed-styling.workspace-button-height` | `20px` |
+| Compact mode edge margin | `mod.devdinc.collapsed-styling.compact-margin` | `4px` |
+| Compact mode top margin | `mod.devdinc.collapsed-styling.top-margin` | `0px` |
 | Move pinned tabs to bottom | `mod.devdinc.collapsed-styling.pinned-at-bottom` | `true` |
 | Hide workspace indicator | `mod.devdinc.collapsed-styling.hide-workspace-indicator` | `true` |
 | Enable custom background | `mod.devdinc.collapsed-styling.background.enabled` | `true` |
 | Background color | `mod.devdinc.collapsed-styling.background` | `var(--zen-main-browser-background-toolbar)` |
+| Background opacity | `mod.devdinc.collapsed-styling.background.opacity` | `1` |
+| Collapsed toolbar corner radius | `mod.devdinc.collapsed-styling.background.radius` | `0px` |
 | Disable pinned-tab section separator | `mod.devdinc.collapsed-styling.disable-pin-seperator` | `false` |
+| Hide vertical new-tab button | `mod.devdinc.collapsed-styling.hide-newtab-button` | `true` |
 
 The preference key `disable-pin-seperator` keeps its historical spelling so existing installs keep working.
 
-The individual size preferences are only used when **Size preset** is set to **Custom**.
+The individual size preferences are only used when **Size preset** is set to **Custom**. The edge margin, top margin, corner radius, and new-tab button toggle apply independently of the selected size preset. Background opacity only applies while **Enable custom background** is on.
 
 Upgrading from an earlier version? Your saved individual size values are kept. Choose **Petite** for the compact values used in the screenshot, or choose **Custom** to keep using your own values.
 

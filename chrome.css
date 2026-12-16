@@ -30,6 +30,22 @@
     --mod-devdinc-collapsed-styling-background,
     var(--zen-main-browser-background-toolbar)
   );
+  --dcs-background-opacity: var(
+    --mod-devdinc-collapsed-styling-background-opacity,
+    1
+  );
+  --dcs-background-radius: var(
+    --mod-devdinc-collapsed-styling-background-radius,
+    0px
+  );
+  --dcs-compact-margin: var(
+    --mod-devdinc-collapsed-styling-compact-margin,
+    4px
+  );
+  --dcs-top-margin: var(
+    --mod-devdinc-collapsed-styling-top-margin,
+    0px
+  );
 
   /* Derived layout values. */
   --dcs-outer-width: calc(var(--dcs-panel-width) + var(--dcs-padding) * 2);
@@ -52,9 +68,6 @@
   );
   --dcs-tab-min-height: calc(var(--dcs-tab-height) - 4px);
   --dcs-button-tab-min-height: calc(var(--dcs-button-height) - 4px);
-
-  /* Gap between the collapsed toolbar and the window edge in compact mode. */
-  --dcs-compact-margin: 4px;
 }
 
 /* --------------------------------------------------------------------------
@@ -129,13 +142,13 @@
     display: none !important;
   }
 
-  /* Fix the top margin of the collapsed compact sidebar. */
+  /* Adjust the top margin of the collapsed compact sidebar. */
   #titlebar {
-    --zen-element-separation: 0px !important;
+    --zen-element-separation: var(--dcs-top-margin) !important;
   }
 
-  /* Hide the new-tab button that is not needed when the toolbar is collapsed. */
-  @media (-moz-pref("zen.tabs.show-newtab-vertical", false)) {
+  /* Optionally hide the vertical new-tab button when the toolbar is collapsed. */
+  @media -moz-pref("mod.devdinc.collapsed-styling.hide-newtab-button", true) {
     #vertical-tabs-newtab-button {
       display: none !important;
     }
@@ -194,6 +207,7 @@
   @media -moz-pref("mod.devdinc.collapsed-styling.background.enabled", true) {
     .zen-toolbar-background {
       background: var(--dcs-background) !important;
+      opacity: var(--dcs-background-opacity) !important;
       box-shadow: none !important;
     }
 
@@ -268,7 +282,7 @@
     .zen-toolbar-background,
     .zen-toolbar-background::before,
     .zen-toolbar-background::after {
-      border-radius: 0 !important;
+      border-radius: var(--dcs-background-radius) !important;
     }
 
     --zen-compact-float: 0px !important;
