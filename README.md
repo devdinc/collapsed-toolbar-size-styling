@@ -6,6 +6,8 @@
 
 A Sine mod for Zen Browser that resizes and restyles the collapsed sidebar and toolbar.
 
+![Collapsed sidebar size comparison: Zen default, Fit, and Petite](image.png)
+
 ## Installation
 
 ### Via Sine (recommended)
@@ -21,7 +23,7 @@ A Sine mod for Zen Browser that resizes and restyles the collapsed sidebar and t
 
 ### Manual
 
-Copy `chrome.css`, `preferences.json`, `theme.json`, and `README.md` into:
+Copy `chrome.css`, `preferences.json`, `theme.json`, `image.png`, and `README.md` into:
 
 ```text
 <Zen profile>/chrome/sine-mods/dev-collapsed-style/

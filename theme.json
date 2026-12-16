@@ -6,6 +6,7 @@
   "version": "1.0.0",
   "homepage": "https://github.com/devdinc/dev-collapsed-style",
   "readme": "https://raw.githubusercontent.com/devdinc/dev-collapsed-style/main/README.md",
+  "image": "https://raw.githubusercontent.com/devdinc/dev-collapsed-style/main/image.png",
   "preferences": "preferences.json",
   "style": {
     "chrome": "chrome.css"
