@@ -55,6 +55,14 @@ The **Enabled** dropdown has three states:
 
 Choose a preset from the **Size preset** dropdown. The individual size settings are only shown when **Custom** is selected.
 
+| Preset | Behavior |
+| --- | --- |
+| **None (untouched Zen)** | Skips the mod's base styling and sizing rules, leaving Zen's default collapsed styling untouched. The optional sidebar tweaks still follow their checkboxes. |
+| **Fit** (default) | Mod default compact sizing. |
+| **Petite** | Compact sizing matching the screenshot. |
+| **Zen Default (Fattie)** | Applies Zen's stock size values through the mod's layout rules. |
+| **Custom** | Uses the individual size settings below. |
+
 | Preset | Panel width | Padding | Gap | Tab icon | Button icon | Workspace icon | Tab height | Button height | Workspace button height |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Fit** (default) | `36px` | `4px` | `0px` | `16px` | `16px` | `14px` | `36px` | `36px` | `20px` |

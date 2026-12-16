@@ -58,6 +58,8 @@
    Size presets
    The "Size preset" dropdown overrides the individual size settings. When
    preset is "custom" (or not set yet), the --mod-* settings above are used.
+   When preset is empty (None), the mod's base styling and sizing rules are
+   skipped so Zen's default collapsed styling stays untouched.
    -------------------------------------------------------------------------- */
 
 :root:has(
@@ -107,27 +109,33 @@
 
 /* --------------------------------------------------------------------------
    General adjustments
+   Skipped when the size preset is None (empty value).
    -------------------------------------------------------------------------- */
 
-/* Keep the expanded sidebar at its inline width. */
-:root[zen-sidebar-expanded="true"] #navigator-toolbox {
-  --zen-sidebar-width: attr("width") !important;
-}
+:root:has(
+    > body
+      > #theme-Collapsed-Toolbar-Size-Styling:not([mod-devdinc-collapsed-styling-preset=""])
+  ) {
+  /* Keep the expanded sidebar at its inline width. */
+  &[zen-sidebar-expanded="true"] #navigator-toolbox {
+    --zen-sidebar-width: attr("width") !important;
+  }
 
-.tab-icon-overlay,
-.tab-close-button {
-  display: none !important;
-}
-
-/* Fix the top margin of the collapsed compact sidebar. */
-#titlebar {
-  --zen-element-separation: 0px !important;
-}
-
-/* Hide the new-tab button that is not needed when the toolbar is collapsed. */
-@media (-moz-pref("zen.tabs.show-newtab-vertical", false)) {
-  #vertical-tabs-newtab-button {
+  .tab-icon-overlay,
+  .tab-close-button {
     display: none !important;
+  }
+
+  /* Fix the top margin of the collapsed compact sidebar. */
+  #titlebar {
+    --zen-element-separation: 0px !important;
+  }
+
+  /* Hide the new-tab button that is not needed when the toolbar is collapsed. */
+  @media (-moz-pref("zen.tabs.show-newtab-vertical", false)) {
+    #vertical-tabs-newtab-button {
+      display: none !important;
+    }
   }
 }
 
@@ -169,11 +177,15 @@
 */
 :root:not([zen-sidebar-expanded="true"]):has(
     > body
-      > #theme-Collapsed-Toolbar-Size-Styling[mod-devdinc-collapsed-styling-enabled="enabledwithoutcompact"]
+      > #theme-Collapsed-Toolbar-Size-Styling[mod-devdinc-collapsed-styling-enabled="enabledwithoutcompact"]:not(
+        [mod-devdinc-collapsed-styling-preset=""]
+      )
   ),
 :root:not([zen-sidebar-expanded="true"])[zen-compact-mode="true"]:has(
     > body
-      > #theme-Collapsed-Toolbar-Size-Styling[mod-devdinc-collapsed-styling-enabled="enabled"]
+      > #theme-Collapsed-Toolbar-Size-Styling[mod-devdinc-collapsed-styling-enabled="enabled"]:not(
+        [mod-devdinc-collapsed-styling-preset=""]
+      )
   ) {
   /* Optional toolbar background. */
   @media -moz-pref("mod.devdinc.collapsed-styling.background.enabled", true) {

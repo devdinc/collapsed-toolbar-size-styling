@@ -24,6 +24,7 @@
     "label": "Size preset",
     "type": "dropdown",
     "defaultValue": "fit",
+    "placeholder": "None (untouched Zen)",
     "options": [
       {
         "label": "Fit",
