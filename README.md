@@ -1,4 +1,4 @@
-# Dev Collapsed Toolbar Size Styling
+# Collapsed Toolbar Size Styling
 
 [![Sine mod](https://img.shields.io/badge/Sine-mod-blue)](https://github.com/CosmoCreeper/Sine)
 [![Zen Browser](https://img.shields.io/badge/Zen%20Browser-mod-teal)](https://zen-browser.app/)
@@ -16,7 +16,7 @@ A Sine mod for Zen Browser that resizes and restyles the collapsed sidebar and t
 2. Paste this repository URL into the install field:
 
    ```text
-   https://github.com/devdinc/dev-collapsed-style
+   https://github.com/devdinc/collapsed-toolbar-size-styling
    ```
 
 3. Click **Install**.
@@ -26,7 +26,7 @@ A Sine mod for Zen Browser that resizes and restyles the collapsed sidebar and t
 Copy `chrome.css`, `preferences.json`, `theme.json`, `image.png`, and `README.md` into:
 
 ```text
-<Zen profile>/chrome/sine-mods/dev-collapsed-style/
+<Zen profile>/chrome/sine-mods/collapsed-toolbar-size-styling/
 ```
 
 ## Features
@@ -72,7 +72,7 @@ The preference key `disable-pin-seperator` keeps its historical spelling so exis
 
 - Built for [Zen Browser](https://zen-browser.app/).
 - If settings do not seem to apply after installing, toggle the mod off and on in Sine to refresh its styles.
-- If you rename the mod, update the `#theme-Dev-Collapsed-Toolbar-Size-Styling` selectors in `chrome.css` to match the new mod name.
+- If you rename the mod, update the `#theme-Collapsed-Toolbar-Size-Styling` selectors in `chrome.css` to match the new mod name.
 
 ## Contributing
 

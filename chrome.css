@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Dev Collapsed Toolbar Size Styling
+   Collapsed Toolbar Size Styling
    Resizes and restyles Zen Browser's collapsed sidebar and toolbar.
 
    Sine exposes string/dropdown settings as --mod-* custom properties and
    renders the dropdown state as attributes on a <div> named after the mod:
-   #theme-Dev-Collapsed-Toolbar-Size-Styling
+   #theme-Collapsed-Toolbar-Size-Styling
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -90,11 +90,11 @@
 */
 :root:not([zen-sidebar-expanded="true"]):has(
     > body
-      > #theme-Dev-Collapsed-Toolbar-Size-Styling[mod-devdinc-collapsed-styling-enabled="enabledwithoutcompact"]
+      > #theme-Collapsed-Toolbar-Size-Styling[mod-devdinc-collapsed-styling-enabled="enabledwithoutcompact"]
   ),
 :root:not([zen-sidebar-expanded="true"])[zen-compact-mode="true"]:has(
     > body
-      > #theme-Dev-Collapsed-Toolbar-Size-Styling[mod-devdinc-collapsed-styling-enabled="enabled"]
+      > #theme-Collapsed-Toolbar-Size-Styling[mod-devdinc-collapsed-styling-enabled="enabled"]
   ) {
   /* Optional toolbar background. */
   @media -moz-pref("mod.devdinc.collapsed-styling.background.enabled", true) {
