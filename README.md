@@ -69,7 +69,7 @@ Choose a preset from the **Size preset** dropdown. The individual size settings 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Fit** (default) | `36px` | `4px` | `0px` | `16px` | `16px` | `14px` | `36px` | `36px` | `20px` |
 | **Petite** | `22px` | `2px` | `0px` | `10px` | `10px` | `10px` | `24px` | `36px` | `20px` |
-| **Zen Default (Fattie)** | `66px` | `8px` | `8px` | `16px` | `16px` | `8px` | `40px` | `40px` | `28px` |
+| **Zen Default (Fattie)** | `66px` | `8px` | `8px` | `16px` | `16px` | `14px` | `40px` | `40px` | `28px` |
 | **Custom** | user-defined | user-defined | user-defined | user-defined | user-defined | user-defined | user-defined | user-defined | user-defined |
 
 ## Settings
