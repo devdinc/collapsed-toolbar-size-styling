@@ -31,6 +31,7 @@ Copy `chrome.css`, `preferences.json`, `theme.json`, `image.png`, and `README.md
 
 ## Features
 
+- Ships with **Fit**, **Petite**, and **Zen Default (Fattie)** size presets, plus a **Custom** mode.
 - Sets the collapsed panel width, padding, and gap.
 - Adjusts tab, button, and workspace icon sizes.
 - Adjusts tab, button, workspace-button, and pinned-tab section sizes.
@@ -48,11 +49,23 @@ The **Enabled** dropdown has three states:
 | Always when the sidebar is collapsed | `enabledwithoutcompact` | Applies whenever the sidebar is collapsed. |
 | Disabled | `false` | Turns the styling off. |
 
+## Size presets
+
+Choose a preset from the **Size preset** dropdown. The individual size settings are only shown when **Custom** is selected.
+
+| Preset | Panel width | Padding | Gap | Tab icon | Button icon | Workspace icon | Tab height | Button height | Workspace button height |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Fit** (default) | `36px` | `4px` | `0px` | `16px` | `16px` | `14px` | `36px` | `36px` | `20px` |
+| **Petite** | `22px` | `2px` | `0px` | `10px` | `10px` | `10px` | `24px` | `36px` | `20px` |
+| **Zen Default (Fattie)** | `66px` | `8px` | `8px` | `16px` | `16px` | `8px` | `40px` | `40px` | `28px` |
+| **Custom** | user-defined | user-defined | user-defined | user-defined | user-defined | user-defined | user-defined | user-defined | user-defined |
+
 ## Settings
 
 | Setting | Preference | Default |
 | --- | --- | --- |
 | Enabled | `mod.devdinc.collapsed-styling.enabled` | `enabledwithoutcompact` |
+| Size preset | `mod.devdinc.collapsed-styling.preset` | `fit` |
 | Panel width | `mod.devdinc.collapsed-styling.panel-width` | `36px` |
 | Padding size | `mod.devdinc.collapsed-styling.padding-size` | `4px` |
 | Gap between elements | `mod.devdinc.collapsed-styling.gap` | `0px` |
@@ -67,6 +80,10 @@ The **Enabled** dropdown has three states:
 | Disable pinned-tab section separator | `mod.devdinc.collapsed-styling.disable-pin-seperator` | `false` |
 
 The preference key `disable-pin-seperator` keeps its historical spelling so existing installs keep working.
+
+The individual size preferences are only used when **Size preset** is set to **Custom**.
+
+Upgrading from an earlier version? Your saved individual size values are kept. Choose **Petite** for the compact values used in the screenshot, or choose **Custom** to keep using your own values.
 
 ## Notes
 

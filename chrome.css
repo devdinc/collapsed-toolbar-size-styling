@@ -54,6 +54,57 @@
 }
 
 /* --------------------------------------------------------------------------
+   Size presets
+   The "Size preset" dropdown overrides the individual size settings. When
+   preset is "custom" (or not set yet), the --mod-* settings above are used.
+   -------------------------------------------------------------------------- */
+
+:root:has(
+    > body
+      > #theme-Collapsed-Toolbar-Size-Styling[mod-devdinc-collapsed-styling-preset="fit"]
+  ) {
+  --dcs-panel-width: 36px;
+  --dcs-padding: 4px;
+  --dcs-gap: 0px;
+  --dcs-tab-icon-size: 16px;
+  --dcs-button-icon-size: 16px;
+  --dcs-workspace-icon-size: 14px;
+  --dcs-tab-height: 36px;
+  --dcs-button-height: 36px;
+  --dcs-workspace-button-height: 20px;
+}
+
+:root:has(
+    > body
+      > #theme-Collapsed-Toolbar-Size-Styling[mod-devdinc-collapsed-styling-preset="petite"]
+  ) {
+  --dcs-panel-width: 22px;
+  --dcs-padding: 2px;
+  --dcs-gap: 0px;
+  --dcs-tab-icon-size: 10px;
+  --dcs-button-icon-size: 10px;
+  --dcs-workspace-icon-size: 10px;
+  --dcs-tab-height: 24px;
+  --dcs-button-height: 36px;
+  --dcs-workspace-button-height: 20px;
+}
+
+:root:has(
+    > body
+      > #theme-Collapsed-Toolbar-Size-Styling[mod-devdinc-collapsed-styling-preset="zen-default"]
+  ) {
+  --dcs-panel-width: 66px;
+  --dcs-padding: 8px;
+  --dcs-gap: 8px;
+  --dcs-tab-icon-size: 16px;
+  --dcs-button-icon-size: 16px;
+  --dcs-workspace-icon-size: 8px;
+  --dcs-tab-height: 40px;
+  --dcs-button-height: 40px;
+  --dcs-workspace-button-height: 28px;
+}
+
+/* --------------------------------------------------------------------------
    General adjustments
    -------------------------------------------------------------------------- */
 

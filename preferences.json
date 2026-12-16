@@ -20,67 +20,163 @@
     ]
   },
   {
+    "property": "mod.devdinc.collapsed-styling.preset",
+    "label": "Size preset",
+    "type": "dropdown",
+    "defaultValue": "fit",
+    "options": [
+      {
+        "label": "Fit",
+        "value": "fit"
+      },
+      {
+        "label": "Petite",
+        "value": "petite"
+      },
+      {
+        "label": "Zen Default (Fattie)",
+        "value": "zen-default"
+      },
+      {
+        "label": "Custom",
+        "value": "custom"
+      }
+    ]
+  },
+  {
     "property": "mod.devdinc.collapsed-styling.panel-width",
     "label": "Panel width",
     "type": "string",
     "defaultValue": "36px",
-    "placeholder": "Zen default 66px; mod default 36px"
+    "placeholder": "Zen default 66px; mod default 36px",
+    "conditions": [
+      {
+        "if": {
+          "property": "mod.devdinc.collapsed-styling.preset",
+          "value": "custom"
+        }
+      }
+    ]
   },
   {
     "property": "mod.devdinc.collapsed-styling.padding-size",
     "label": "Padding size",
     "type": "string",
     "defaultValue": "4px",
-    "placeholder": "Zen default 8px; mod default 4px"
+    "placeholder": "Zen default 8px; mod default 4px",
+    "conditions": [
+      {
+        "if": {
+          "property": "mod.devdinc.collapsed-styling.preset",
+          "value": "custom"
+        }
+      }
+    ]
   },
   {
     "property": "mod.devdinc.collapsed-styling.gap",
     "label": "Gap between elements",
     "type": "string",
     "defaultValue": "0px",
-    "placeholder": "Zen default 8px; mod default 0px"
+    "placeholder": "Zen default 8px; mod default 0px",
+    "conditions": [
+      {
+        "if": {
+          "property": "mod.devdinc.collapsed-styling.preset",
+          "value": "custom"
+        }
+      }
+    ]
   },
   {
     "property": "mod.devdinc.collapsed-styling.tab-icon-size",
     "label": "Tab icon size",
     "type": "string",
     "defaultValue": "16px",
-    "placeholder": "Zen default 16px; mod default 16px"
+    "placeholder": "Zen default 16px; mod default 16px",
+    "conditions": [
+      {
+        "if": {
+          "property": "mod.devdinc.collapsed-styling.preset",
+          "value": "custom"
+        }
+      }
+    ]
   },
   {
     "property": "mod.devdinc.collapsed-styling.button-icon-size",
     "label": "Button icon size",
     "type": "string",
     "defaultValue": "16px",
-    "placeholder": "Zen default 16px; mod default 16px"
+    "placeholder": "Zen default 16px; mod default 16px",
+    "conditions": [
+      {
+        "if": {
+          "property": "mod.devdinc.collapsed-styling.preset",
+          "value": "custom"
+        }
+      }
+    ]
   },
   {
     "property": "mod.devdinc.collapsed-styling.workspace-icon-size",
     "label": "Workspace icon size",
     "type": "string",
     "defaultValue": "14px",
-    "placeholder": "Zen default 8px; mod default 14px"
+    "placeholder": "Zen default 8px; mod default 14px",
+    "conditions": [
+      {
+        "if": {
+          "property": "mod.devdinc.collapsed-styling.preset",
+          "value": "custom"
+        }
+      }
+    ]
   },
   {
     "property": "mod.devdinc.collapsed-styling.tab-height",
     "label": "Tab height",
     "type": "string",
     "defaultValue": "36px",
-    "placeholder": "Zen default 40px; mod default 36px"
+    "placeholder": "Zen default 40px; mod default 36px",
+    "conditions": [
+      {
+        "if": {
+          "property": "mod.devdinc.collapsed-styling.preset",
+          "value": "custom"
+        }
+      }
+    ]
   },
   {
     "property": "mod.devdinc.collapsed-styling.button-height",
     "label": "Button height",
     "type": "string",
     "defaultValue": "36px",
-    "placeholder": "Zen default 40px; mod default 36px"
+    "placeholder": "Zen default 40px; mod default 36px",
+    "conditions": [
+      {
+        "if": {
+          "property": "mod.devdinc.collapsed-styling.preset",
+          "value": "custom"
+        }
+      }
+    ]
   },
   {
     "property": "mod.devdinc.collapsed-styling.workspace-button-height",
     "label": "Workspace button height",
     "type": "string",
     "defaultValue": "20px",
-    "placeholder": "Zen default 28px; mod default 20px"
+    "placeholder": "Zen default 28px; mod default 20px",
+    "conditions": [
+      {
+        "if": {
+          "property": "mod.devdinc.collapsed-styling.preset",
+          "value": "custom"
+        }
+      }
+    ]
   },
   {
     "property": "mod.devdinc.collapsed-styling.background.enabled",
