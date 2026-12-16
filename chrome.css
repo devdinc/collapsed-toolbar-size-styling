@@ -132,6 +132,33 @@
 }
 
 /* --------------------------------------------------------------------------
+   Optional sidebar tweaks
+   -------------------------------------------------------------------------- */
+
+/* Move the pinned tabs section to the bottom of the workspace. */
+@media -moz-pref("mod.devdinc.collapsed-styling.pinned-at-bottom", true) {
+  .workspace-arrowscrollbox {
+    position: static !important;
+  }
+
+  .zen-workspace-pinned-tabs-section {
+    order: 1;
+    position: absolute;
+    bottom: 0;
+  }
+}
+
+/* Hide the active workspace label above the tabs. */
+@media -moz-pref(
+  "mod.devdinc.collapsed-styling.hide-workspace-indicator",
+  true
+) {
+  .zen-current-workspace-indicator {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Collapsed sidebar mode
    -------------------------------------------------------------------------- */
 

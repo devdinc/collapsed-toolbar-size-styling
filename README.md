@@ -35,6 +35,8 @@ Copy `chrome.css`, `preferences.json`, `theme.json`, `image.png`, and `README.md
 - Sets the collapsed panel width, padding, and gap.
 - Adjusts tab, button, and workspace icon sizes.
 - Adjusts tab, button, workspace-button, and pinned-tab section sizes.
+- Optionally moves pinned tabs to the bottom of the workspace.
+- Optionally hides the workspace indicator.
 - Optionally replaces the collapsed toolbar background color.
 - Optionally hides the pinned-tab section separator.
 - Keeps the expanded sidebar at its normal width.
@@ -75,6 +77,8 @@ Choose a preset from the **Size preset** dropdown. The individual size settings 
 | Tab height | `mod.devdinc.collapsed-styling.tab-height` | `36px` |
 | Button height | `mod.devdinc.collapsed-styling.button-height` | `36px` |
 | Workspace button height | `mod.devdinc.collapsed-styling.workspace-button-height` | `20px` |
+| Move pinned tabs to bottom | `mod.devdinc.collapsed-styling.pinned-at-bottom` | `true` |
+| Hide workspace indicator | `mod.devdinc.collapsed-styling.hide-workspace-indicator` | `true` |
 | Enable custom background | `mod.devdinc.collapsed-styling.background.enabled` | `true` |
 | Background color | `mod.devdinc.collapsed-styling.background` | `var(--zen-main-browser-background-toolbar)` |
 | Disable pinned-tab section separator | `mod.devdinc.collapsed-styling.disable-pin-seperator` | `false` |

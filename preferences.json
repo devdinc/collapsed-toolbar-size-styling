@@ -179,6 +179,18 @@
     ]
   },
   {
+    "property": "mod.devdinc.collapsed-styling.pinned-at-bottom",
+    "label": "Move pinned tabs to bottom",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "mod.devdinc.collapsed-styling.hide-workspace-indicator",
+    "label": "Hide workspace indicator",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
     "property": "mod.devdinc.collapsed-styling.background.enabled",
     "label": "Enable custom background",
     "type": "checkbox",
