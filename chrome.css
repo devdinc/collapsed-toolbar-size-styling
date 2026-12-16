@@ -52,6 +52,9 @@
   );
   --dcs-tab-min-height: calc(var(--dcs-tab-height) - 4px);
   --dcs-button-tab-min-height: calc(var(--dcs-button-height) - 4px);
+
+  /* Gap between the collapsed toolbar and the window edge in compact mode. */
+  --dcs-compact-margin: 4px;
 }
 
 /* --------------------------------------------------------------------------
@@ -253,7 +256,6 @@
     --tab-collapsed-width: var(--dcs-panel-width) !important;
     --zen-toolbox-padding: var(--dcs-padding) !important;
     --zen-toolbox-max-width: var(--dcs-panel-width) !important;
-    --dcs-float: calc(var(--dcs-panel-width) + var(--zen-compact-float));
 
     .zen-workspace-tabs-section {
       --zen-sidebar-width: var(--dcs-panel-width) !important;
@@ -302,9 +304,10 @@
     }
   }
 
-  /* Compensate for the collapsed sidebar on the opposite side in compact mode. */
+  /* Compact mode padding: keep the toolbar inset from the window edge and
+     leave the inner side padded to compensate for the collapsed sidebar. */
   &[zen-compact-mode="true"] #navigator-toolbox {
-    padding: 0 var(--weird-padding) 0 var(--zen-compact-float) !important;
+    padding: 0 var(--weird-padding) 0 var(--dcs-compact-margin) !important;
   }
 
   .tab-group-container {
@@ -318,7 +321,7 @@
     @media -moz-pref("zen.view.compact.hide-tabbar") or
       -moz-pref("zen.view.use-single-toolbar") {
       & #navigator-toolbox:not([animate="true"]) {
-        padding: 0 var(--dcs-float) !important;
+        padding: 0 var(--dcs-compact-margin) 0 var(--weird-padding) !important;
       }
     }
   }

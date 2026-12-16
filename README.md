@@ -40,6 +40,7 @@ Copy `chrome.css`, `preferences.json`, `theme.json`, `image.png`, and `README.md
 - Optionally replaces the collapsed toolbar background color.
 - Optionally hides the pinned-tab section separator.
 - Keeps the expanded sidebar at its normal width.
+- Keeps a 4px gap between the collapsed toolbar and the window edge in compact mode.
 
 ## Modes
 
