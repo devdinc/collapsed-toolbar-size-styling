@@ -1,0 +1,24 @@
+{
+  "id": "dev-collapsed-style",
+  "name": "Dev Collapsed Toolbar Size Styling",
+  "description": "Resizes and restyles Zen Browser's collapsed sidebar and toolbar.",
+  "author": "devdinc",
+  "version": "1.0.0",
+  "homepage": "https://github.com/devdinc/dev-collapsed-style",
+  "readme": "https://raw.githubusercontent.com/devdinc/dev-collapsed-style/main/README.md",
+  "preferences": "preferences.json",
+  "style": {
+    "chrome": "chrome.css"
+  },
+  "tags": [
+    "toolbar",
+    "sidebar",
+    "compact-mode",
+    "zen"
+  ],
+  "createdAt": "2026-06-01",
+  "updatedAt": "2026-12-16",
+  "fork": [
+    "zen"
+  ]
+}

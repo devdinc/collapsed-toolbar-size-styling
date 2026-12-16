@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Dev Collapsed Toolbar Size Styling
+   Resizes and restyles Zen Browser's collapsed sidebar and toolbar.
+
+   Sine exposes string/dropdown settings as --mod-* custom properties and
+   renders the dropdown state as attributes on a <div> named after the mod:
+   #theme-Dev-Collapsed-Toolbar-Size-Styling
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Settings and derived values
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* Raw settings (with Zen/mod defaults as fallbacks). */
+  --dcs-panel-width: var(--mod-devdinc-collapsed-styling-panel-width, 36px);
+  --dcs-padding: var(--mod-devdinc-collapsed-styling-padding-size, 4px);
+  --dcs-gap: var(--mod-devdinc-collapsed-styling-gap, 0px);
+  --dcs-tab-icon-size: var(--mod-devdinc-collapsed-styling-tab-icon-size, 16px);
+  --dcs-button-icon-size: var(--mod-devdinc-collapsed-styling-button-icon-size, 16px);
+  --dcs-workspace-icon-size: var(--mod-devdinc-collapsed-styling-workspace-icon-size, 14px);
+  --dcs-tab-height: var(--mod-devdinc-collapsed-styling-tab-height, 36px);
+  --dcs-button-height: var(--mod-devdinc-collapsed-styling-button-height, 36px);
+  --dcs-workspace-button-height: var(
+    --mod-devdinc-collapsed-styling-workspace-button-height,
+    20px
+  );
+  --dcs-background: var(
+    --mod-devdinc-collapsed-styling-background,
+    var(--zen-main-browser-background-toolbar)
+  );
+
+  /* Derived layout values. */
+  --dcs-outer-width: calc(var(--dcs-panel-width) + var(--dcs-padding) * 2);
+  --dcs-half-padding: calc(var(--dcs-padding) / 2);
+  --dcs-tab-collapsed-bg-width: calc(
+    var(--dcs-outer-width) - var(--dcs-padding) * 2
+  );
+  --dcs-nav-left-margin: calc(
+    50px - var(--dcs-outer-width) - var(--dcs-half-padding)
+  );
+  --dcs-nav-right-margin: calc(
+    62px - var(--dcs-outer-width) - var(--dcs-half-padding)
+  );
+  --dcs-workspace-icon-x: calc(
+    (8px - var(--dcs-workspace-icon-size)) / 8 - 1px
+  );
+  --dcs-workspace-icon-y: calc(var(--dcs-workspace-icon-size) / 2 - 1px);
+  --dcs-button-icon-box: calc(
+    var(--dcs-button-icon-size) + 2 * var(--toolbarbutton-inner-padding)
+  );
+  --dcs-tab-min-height: calc(var(--dcs-tab-height) - 4px);
+  --dcs-button-tab-min-height: calc(var(--dcs-button-height) - 4px);
+}
+
+/* --------------------------------------------------------------------------
+   General adjustments
+   -------------------------------------------------------------------------- */
+
+/* Keep the expanded sidebar at its inline width. */
+:root[zen-sidebar-expanded="true"] #navigator-toolbox {
+  --zen-sidebar-width: attr("width") !important;
+}
+
+.tab-icon-overlay,
+.tab-close-button {
+  display: none !important;
+}
+
+/* Fix the top margin of the collapsed compact sidebar. */
+#titlebar {
+  --zen-element-separation: 0px !important;
+}
+
+/* Hide the new-tab button that is not needed when the toolbar is collapsed. */
+@media (-moz-pref("zen.tabs.show-newtab-vertical", false)) {
+  #vertical-tabs-newtab-button {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Collapsed sidebar mode
+   -------------------------------------------------------------------------- */
+
+/* Enabled via the three-state dropdown:
+   - "enabled"                → only in compact mode
+   - "enabledwithoutcompact"  → whenever the sidebar is collapsed
+   - "false"                  → disabled
+*/
+:root:not([zen-sidebar-expanded="true"]):has(
+    > body
+      > #theme-Dev-Collapsed-Toolbar-Size-Styling[mod-devdinc-collapsed-styling-enabled="enabledwithoutcompact"]
+  ),
+:root:not([zen-sidebar-expanded="true"])[zen-compact-mode="true"]:has(
+    > body
+      > #theme-Dev-Collapsed-Toolbar-Size-Styling[mod-devdinc-collapsed-styling-enabled="enabled"]
+  ) {
+  /* Optional toolbar background. */
+  @media -moz-pref("mod.devdinc.collapsed-styling.background.enabled", true) {
+    .zen-toolbar-background {
+      background: var(--dcs-background) !important;
+      box-shadow: none !important;
+    }
+
+    .zen-toolbar-background::before,
+    .zen-toolbar-background::after {
+      background: none !important;
+      outline: 1px solid rgba(0, 0, 0, 0.015) !important;
+      outline-offset: -1px !important;
+    }
+  }
+
+  #navigator-toolbox {
+    /* Icon sizes */
+    .tab-icon-stack,
+    .tab-icon-image {
+      width: var(--dcs-tab-icon-size) !important;
+      height: var(--dcs-tab-icon-size) !important;
+    }
+
+    .tab-group-folder-icon,
+    .tab-group-folder-icon > svg {
+      width: calc(var(--dcs-tab-icon-size) * 2) !important;
+      height: calc(var(--dcs-tab-icon-size) * 2) !important;
+      transform: none !important;
+    }
+
+    .zen-workspace-icon {
+      width: var(--dcs-workspace-icon-size) !important;
+      height: var(--dcs-workspace-icon-size) !important;
+      font-size: var(--dcs-workspace-icon-size) !important;
+    }
+
+    .zen-workspace-icon:not([no-icon="true"]) {
+      transform: translate(
+        var(--dcs-workspace-icon-x),
+        var(--dcs-workspace-icon-y)
+      ) !important;
+    }
+
+    #zen-sidebar-foot-buttons toolbarbutton .toolbarbutton-icon {
+      width: var(--dcs-button-icon-box) !important;
+      height: var(--dcs-button-icon-box) !important;
+    }
+
+    #zen-sidebar-foot-buttons toolbarbutton .toolbarbutton-badge-stack box {
+      min-width: 0 !important;
+      min-height: 0 !important;
+      width: var(--dcs-button-icon-size) !important;
+      height: var(--dcs-button-icon-size) !important;
+      align-self: center;
+    }
+
+    /* Sidebar width and padding */
+    --zen-sidebar-width: var(--dcs-outer-width) !important;
+    --weird-padding: calc(
+      2 * (var(--zen-compact-float) + var(--dcs-panel-width))
+    );
+    --actual-zen-sidebar-width: var(--weird-padding) !important;
+    --tab-collapsed-background-width: var(--dcs-tab-collapsed-bg-width) !important;
+    --tab-collapsed-width: var(--dcs-panel-width) !important;
+    --zen-toolbox-padding: var(--dcs-padding) !important;
+    --zen-toolbox-max-width: var(--dcs-panel-width) !important;
+    --dcs-float: calc(var(--dcs-panel-width) + var(--zen-compact-float));
+
+    .zen-workspace-tabs-section {
+      --zen-sidebar-width: var(--dcs-panel-width) !important;
+    }
+
+    /* Toolbar chrome */
+    --border-radius-medium: 5px !important;
+    --tab-border-radius: 1px !important;
+
+    .zen-toolbar-background,
+    .zen-toolbar-background::before,
+    .zen-toolbar-background::after {
+      border-radius: 0 !important;
+    }
+
+    --zen-compact-float: 0px !important;
+
+    /* Gaps */
+    .zen-essentials-container {
+      padding-top: 0 !important;
+      margin-top: calc(var(--dcs-gap) * 2) !important;
+      gap: 0 !important;
+    }
+
+    #zen-sidebar-foot-buttons {
+      --zen-element-separation: var(--dcs-gap) !important;
+    }
+
+    @media -moz-pref("mod.devdinc.collapsed-styling.disable-pin-seperator", true) {
+      .pinned-tabs-container-separator {
+        display: none;
+      }
+    }
+
+    /* Heights */
+    --tab-min-height: var(--dcs-tab-min-height) !important;
+    --tabstrip-min-height: var(--dcs-tab-height);
+    --tab-min-width: var(--dcs-panel-width) !important;
+
+    #zen-sidebar-foot-buttons {
+      --tab-min-height: var(--dcs-button-tab-min-height) !important;
+    }
+
+    toolbarbutton {
+      height: var(--dcs-workspace-button-height) !important;
+    }
+  }
+
+  /* Compensate for the collapsed sidebar on the opposite side in compact mode. */
+  &[zen-compact-mode="true"] #navigator-toolbox {
+    padding: 0 var(--weird-padding) 0 var(--zen-compact-float) !important;
+  }
+
+  .tab-group-container {
+    margin: 0 !important;
+  }
+
+  /* Right-side collapsed toolbar in compact mode. */
+  &[zen-compact-mode="true"][zen-right-side="true"]:not([customizing]):not(
+      [inDOMFullscreen="true"]
+    ):not([zen-compact-animating]) {
+    @media -moz-pref("zen.view.compact.hide-tabbar") or
+      -moz-pref("zen.view.use-single-toolbar") {
+      & #navigator-toolbox:not([animate="true"]) {
+        padding: 0 var(--dcs-float) !important;
+      }
+    }
+  }
+
+  /* Navbar spacing while the sidebar is expanded. */
+  &:not([zen-compact-mode="true"]):not([zen-right-side="true"])
+    #nav-bar-customization-target {
+    margin-left: var(--dcs-nav-left-margin) !important;
+  }
+
+  &:not([zen-compact-mode="true"])[zen-right-side="true"] #nav-bar {
+    margin-left: 4px !important;
+    margin-right: var(--dcs-nav-right-margin) !important;
+  }
+}
