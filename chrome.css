@@ -12,7 +12,8 @@
    -------------------------------------------------------------------------- */
 
 :root {
-  /* Raw settings (with Zen/mod defaults as fallbacks). */
+  /* Raw settings (with Zen/mod defaults as fallbacks).
+     --dcs-panel-width is the inner collapsed panel width. */
   --dcs-panel-width: var(--mod-devdinc-collapsed-styling-panel-width, 36px);
   --dcs-padding: var(--mod-devdinc-collapsed-styling-padding-size, 4px);
   --dcs-gap: var(--mod-devdinc-collapsed-styling-gap, 0px);
@@ -34,13 +35,13 @@
   --dcs-outer-width: calc(var(--dcs-panel-width) + var(--dcs-padding) * 2);
   --dcs-half-padding: calc(var(--dcs-padding) / 2);
   --dcs-tab-collapsed-bg-width: calc(
-    var(--dcs-outer-width) - var(--dcs-padding) * 2
+    var(--dcs-panel-width) - var(--dcs-padding) * 2
   );
   --dcs-nav-left-margin: calc(
-    50px - var(--dcs-outer-width) - var(--dcs-half-padding)
+    50px - var(--dcs-panel-width) - var(--dcs-half-padding)
   );
   --dcs-nav-right-margin: calc(
-    62px - var(--dcs-outer-width) - var(--dcs-half-padding)
+    62px - var(--dcs-panel-width) - var(--dcs-half-padding)
   );
   --dcs-workspace-icon-x: calc(
     (8px - var(--dcs-workspace-icon-size)) / 8 - 1px
@@ -162,7 +163,7 @@
     }
   }
 
-  #navigator-toolbox {
+  toolbox#navigator-toolbox {
     /* Icon sizes */
     .tab-icon-stack,
     .tab-icon-image {
