@@ -1,6 +1,10 @@
 # Dev Collapsed Toolbar Size Styling
 
-A [Sine](https://github.com/CosmoCreeper/Sine) mod for Zen Browser that resizes and restyles the collapsed sidebar and toolbar.
+[![Sine mod](https://img.shields.io/badge/Sine-mod-blue)](https://github.com/CosmoCreeper/Sine)
+[![Zen Browser](https://img.shields.io/badge/Zen%20Browser-mod-teal)](https://zen-browser.app/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+A Sine mod for Zen Browser that resizes and restyles the collapsed sidebar and toolbar.
 
 ## Installation
 
@@ -64,5 +68,14 @@ The preference key `disable-pin-seperator` keeps its historical spelling so exis
 
 ## Notes
 
-- The mod is built for Zen Browser.
+- Built for [Zen Browser](https://zen-browser.app/).
+- If settings do not seem to apply after installing, toggle the mod off and on in Sine to refresh its styles.
 - If you rename the mod, update the `#theme-Dev-Collapsed-Toolbar-Size-Styling` selectors in `chrome.css` to match the new mod name.
+
+## Contributing
+
+Issues and pull requests are welcome. Please include your Zen Browser version and a short description of the problem when reporting a bug.
+
+## License
+
+[MIT](LICENSE) © devdinc
